@@ -1,0 +1,117 @@
+page {
+  --bg: #0b0e1a;
+  --surface: #151a2d;
+  --surface-2: #1d2440;
+  --text: #f3f6ff;
+  --muted: #8b96b8;
+  --primary: #5eead4;
+  --accent: #a78bfa;
+  --danger: #fb7185;
+  --border: rgba(255, 255, 255, 0.09);
+  --key-dark: #101526;
+  --key-light: #f8fafc;
+  --key-active: #5eead4;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  background: #0b0e1a;
+  color: #f3f6ff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.theme-neon {
+  --bg: #0b0e1a;
+  --surface: #151a2d;
+  --surface-2: #1d2440;
+  --text: #f3f6ff;
+  --muted: #8b96b8;
+  --primary: #5eead4;
+  --accent: #a78bfa;
+  --danger: #fb7185;
+  --border: rgba(255, 255, 255, 0.09);
+  --key-dark: #101526;
+  --key-light: #f8fafc;
+  --key-active: #5eead4;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.theme-classic {
+  --bg: #111111;
+  --surface: #1c1c1e;
+  --surface-2: #2a2a2d;
+  --text: #ffffff;
+  --muted: #a1a1aa;
+  --primary: #facc15;
+  --accent: #f97316;
+  --danger: #ef4444;
+  --border: rgba(255, 255, 255, 0.12);
+  --key-dark: #0a0a0a;
+  --key-light: #ffffff;
+  --key-active: #facc15;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.theme-mint {
+  --bg: #ecfdf5;
+  --surface: #ffffff;
+  --surface-2: #d1fae5;
+  --text: #064e3b;
+  --muted: #5b8a7a;
+  --primary: #059669;
+  --accent: #0d9488;
+  --danger: #e11d48;
+  --border: rgba(6, 78, 59, 0.1);
+  --key-dark: #065f46;
+  --key-light: #ffffff;
+  --key-active: #34d399;
+  --shadow: 0 10px 28px rgba(5, 150, 105, 0.14);
+}
+
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #08111f;
+  font-weight: 700;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary::after,
+.btn-ghost::after {
+  border: none;
+}
+
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: 1rpx solid var(--border);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

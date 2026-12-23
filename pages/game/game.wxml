@@ -1,0 +1,116 @@
+<view class="page theme-{{theme}}">
+  <view class="board" style="height: {{rowHeight * 4}}px;">
+    <block wx:for="{{rows}}" wx:for-item="row" wx:for-index="rowIndex" wx:key="serial">
+      <view class="board-row {{rowIndex === 0 ? 'target-row' : ''}}" style="height: {{rowHeight}}px;">
+        <block wx:for="{{cells}}" wx:for-item="col" wx:key="*this">
+          <view
+            class="cell {{row.blackCol === col ? 'cell-black' : 'cell-white'}} {{rowIndex === 0 && wrongCol === col ? 'cell-wrong' : ''}}"
+            style="height: {{rowHeight}}px;"
+            data-row="{{rowIndex}}"
+            data-col="{{col}}"
+            bindtap="handleTap"
+          >
+            <view wx:if="{{row.blackCol === col}}" class="black-inner"></view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view class="note-layer">
+    <view
+      class="floating-note"
+      wx:for="{{notes}}"
+      wx:key="id"
+      style="left: {{item.x}}%; bottom: {{item.bottom}}px;"
+    >
+      <text class="note-glyph">{{item.glyph}}</text>
+      <text class="note-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="hud">
+    <view class="hud-top">
+      <view class="hud-btn" bindtap="confirmExit"><text>‹</text></view>
+      <view class="hud-center">
+        <text class="hud-label">{{primaryLabel}}</text>
+        <text class="hud-value">{{primaryText}}</text>
+      </view>
+      <view class="hud-btn" wx:if="{{phase === 'playing'}}" bindtap="pause"><text>❚❚</text></view>
+      <view class="hud-btn hud-placeholder" wx:else></view>
+    </view>
+    <view class="hud-meta row-between">
+      <view class="song-pill" wx:if="{{phase !== 'countdown'}}" bindtap="openSheet" hover-class="song-pill-hover">
+        <text class="song-icon">♫</text>
+        <text class="song-name">{{songName}}</text>
+        <text class="song-arrow">换曲 ›</text>
+      </view>
+      <text class="hud-combo" wx:if="{{combo >= 3}}">×{{combo}} COMBO</text>
+    </view>
+    <view class="timer-track">
+      <view class="timer-fill" style="width: {{timerPercent}}%;"></view>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{feedback && feedbackToggle}}" class="feedback {{feedback === 'PERFECT' ? 'is-perfect' : ''}}">{{feedback}}</view>
+  <view wx:elif="{{feedback}}" class="feedback {{feedback === 'PERFECT' ? 'is-perfect' : ''}}">{{feedback}}</view>
+
+  <view class="overlay" wx:if="{{phase === 'countdown'}}">
+    <text class="countdown-num">{{countdown}}</text>
+    <text class="overlay-sub">准备 · 点击最底部的黑块弹出旋律</text>
+  </view>
+
+  <view class="overlay" wx:if="{{phase === 'paused' && !sheetOpen}}">
+    <view class="panel card">
+      <text class="panel-title">{{pausedByHide ? '已自动暂停' : '游戏暂停'}}</text>
+      <text class="panel-sub">调整好节奏，随时继续</text>
+      <button class="btn-primary" bindtap="resume">继续游戏</button>
+      <button class="btn-ghost" bindtap="restart">重新开始</button>
+      <button class="btn-ghost" bindtap="confirmExit">返回首页</button>
+    </view>
+  </view>
+
+  <view class="overlay sheet-overlay" wx:if="{{sheetOpen}}" catchtap="closeSheet">
+    <view class="sheet card" catchtap="noop">
+      <view class="sheet-head row-between">
+        <view>
+          <text class="panel-title">弹出音乐 · 选曲</text>
+          <text class="panel-sub">点黑块按曲谱弹出旋律 · 无声时可用「测试声音」诊断</text>
+        </view>
+        <view class="sheet-actions">
+          <view class="sound-test" catchtap="testSound">🔊 测试声音</view>
+          <view class="sheet-close" catchtap="closeSheet">✕</view>
+        </view>
+      </view>
+      <view class="melody-preview">
+        <text class="melody-name">♫ {{songName}} · 旋律音谱</text>
+        <view class="melody-bars">
+          <view class="melody-bar" wx:for="{{melodyBars}}" wx:key="id" style="height: {{item.height}}%;"></view>
+        </view>
+      </view>
+      <view class="song-list">
+        <view
+          class="song-item {{songId === item.id ? 'song-active' : ''}}"
+          wx:for="{{songs}}"
+          wx:key="id"
+        >
+          <view class="song-info" data-song="{{item.id}}" bindtap="chooseSong">
+            <text class="song-title">{{item.name}}</text>
+            <text class="song-desc">{{item.desc}}</text>
+          </view>
+          <view class="preview-btn {{previewing === item.id ? 'previewing' : ''}}" data-song="{{item.id}}" catchtap="previewSong">
+            <text>{{previewing === item.id ? '♪ 播放中' : '▷ 试听'}}</text>
+          </view>
+          <view class="song-del" wx:if="{{item.custom}}" data-id="{{item.id}}" catchtap="deleteSong">删除</view>
+        </view>
+      </view>
+      <view class="sheet-footer">
+        <button class="btn-ghost" bindtap="goCustomSong">＋ 自定义曲谱</button>
+        <button class="btn-primary" bindtap="closeSheet">返回游戏</button>
+      </view>
+    </view>
+  </view>
+</view>

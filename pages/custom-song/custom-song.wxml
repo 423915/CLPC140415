@@ -1,0 +1,59 @@
+<view class="page theme-{{theme}}">
+  <view class="section-title">指定自己的音乐</view>
+  <view class="intro card">
+    <text class="intro-title">用简谱或音名输入旋律</text>
+    <text class="intro-text">简谱：1 2 3 5 6，高音用 1' 或 1^，低音用 .1 或 1_，休止用 - 或 0</text>
+    <text class="intro-text">音名：C4 D4 E4 G4 A4，支持 C#4、F#5 等升降音</text>
+    <text class="intro-text">空格、逗号或 | 分隔音符，保存后即可在「弹出音乐 · 曲库」中选用</text>
+  </view>
+
+  <view class="form card">
+    <view class="field">
+      <text class="field-label">曲名</text>
+      <input class="field-input" placeholder="例如：天天" value="{{title}}" bindinput="onTitleInput" maxlength="20" />
+    </view>
+    <view class="field">
+      <view class="row-between">
+        <text class="field-label">曲谱</text>
+        <text class="fill-example" bindtap="fillExample">填入示例 ›</text>
+      </view>
+      <textarea
+        class="field-area"
+        placeholder="1 2 3 1 | 5 6 5 - | 1' 6 5 -"
+        value="{{notation}}"
+        bindinput="onNotationInput"
+        maxlength="1200"
+        auto-height
+      />
+    </view>
+
+    <view class="parse-info row-between">
+      <text class="parse-count">已识别 {{parsedCount}} 个音符</text>
+      <text class="parse-invalid" wx:if="{{invalidCount > 0}}">忽略 {{invalidCount}} 个无法识别字符</text>
+    </view>
+
+    <view class="melody-preview" wx:if="{{bars.length}}">
+      <text class="melody-name">♪ 旋律音谱预览</text>
+      <view class="melody-bars">
+        <view class="melody-bar" wx:for="{{bars}}" wx:key="id" style="height: {{item.height}}%;"></view>
+      </view>
+    </view>
+
+    <view class="form-actions">
+      <button class="btn-ghost" bindtap="preview">{{previewing ? '♪ 试听中' : '▷ 试听曲谱'}}</button>
+      <button class="btn-primary" bindtap="saveAndUse">保存并设为当前曲目</button>
+    </view>
+  </view>
+
+  <view class="section-title saved-title">已保存的自定义曲目</view>
+  <view class="saved-list" wx:if="{{savedList.length}}">
+    <view class="saved-item card" wx:for="{{savedList}}" wx:key="id">
+      <view class="saved-info">
+        <text class="saved-name">{{item.name}}</text>
+        <text class="saved-desc">{{item.desc}}</text>
+      </view>
+      <view class="saved-del" data-id="{{item.id}}" bindtap="deleteSong">删除</view>
+    </view>
+  </view>
+  <view class="empty card" wx:else>还没有自定义曲目</view>
+</view>

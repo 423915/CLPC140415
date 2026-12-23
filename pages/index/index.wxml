@@ -1,0 +1,133 @@
+<view class="page theme-{{theme}}">
+  <view class="hero">
+    <view class="hero-top row-between">
+      <view class="brand">
+        <view class="brand-keys">
+          <view class="brand-key dark"></view>
+          <view class="brand-key light"></view>
+          <view class="brand-key dark"></view>
+          <view class="brand-key light"></view>
+        </view>
+        <view class="brand-text">
+          <text class="brand-title">别踩白块</text>
+          <text class="brand-sub">进化版 · 节奏挑战</text>
+        </view>
+      </view>
+      <view class="icon-btn" bindtap="goSettings" aria-label="设置">
+        <text>⚙</text>
+      </view>
+    </view>
+
+    <view class="stats-bar card">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.games}}</text>
+        <text class="stat-label">游玩局数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.tiles}}</text>
+        <text class="stat-label">累计黑块</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.maxCombo}}</text>
+        <text class="stat-label">最高连击</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">选择模式</text>
+    <text class="section-hint">点中黑块，别碰白块</text>
+  </view>
+
+  <view class="mode-list">
+    <view
+      class="mode-card card"
+      wx:for="{{modes}}"
+      wx:key="key"
+      data-mode="{{item.key}}"
+      bindtap="startGame"
+      hover-class="mode-hover"
+    >
+      <view class="mode-badge">{{item.badge}}</view>
+      <view class="mode-body">
+        <view class="mode-line">
+          <text class="mode-name">{{item.name}}</text>
+          <text class="mode-tag">{{item.tag}}</text>
+        </view>
+        <text class="mode-desc">{{item.desc}}</text>
+        <text class="mode-best {{item.hasRecord ? 'has-record' : ''}}">{{item.bestText}}</text>
+      </view>
+      <view class="mode-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="rank-entry card music-entry" bindtap="openSheet" hover-class="entry-hover">
+      <text class="entry-icon">🎵</text>
+      <view class="entry-text">
+        <text class="entry-title">弹出音乐 · 曲库</text>
+        <text class="entry-sub">当前曲目：{{songName}} · 点击试听与换曲</text>
+      </view>
+      <text class="mode-arrow">›</text>
+    </view>
+
+    <view class="rank-entry card" bindtap="goRank" hover-class="entry-hover">
+      <text class="entry-icon">🏆</text>
+      <view class="entry-text">
+        <text class="entry-title">本地排行榜</text>
+        <text class="entry-sub">查看三种模式的最佳成绩</text>
+      </view>
+      <text class="mode-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="tip">
+    <text>· 每行只有一个黑块，点击最底部的黑块推进</text>
+    <text>· 跟着曲谱连续命中，会依次弹出旋律与漂浮音符</text>
+    <text>· 节奏会随进度加快，漏点或点错即结束</text>
+    <text>· 连续快速命中可触发 PERFECT 与连击奖励</text>
+  </view>
+
+  <view class="overlay sheet-overlay" wx:if="{{sheetOpen}}" catchtap="closeSheet">
+    <view class="sheet card" catchtap="noop">
+      <view class="sheet-head row-between">
+        <view>
+          <text class="sheet-title">弹出音乐 · 选曲</text>
+          <text class="sheet-sub">点黑块按曲谱弹出旋律 · 无声时可用「测试声音」诊断</text>
+        </view>
+        <view class="sheet-actions">
+          <view class="sound-test" catchtap="testSound">🔊 测试声音</view>
+          <view class="sheet-close" catchtap="closeSheet">✕</view>
+        </view>
+      </view>
+      <view class="melody-preview">
+        <text class="melody-name">♫ {{songName}} · 旋律音谱</text>
+        <view class="melody-bars">
+          <view class="melody-bar" wx:for="{{melodyBars}}" wx:key="id" style="height: {{item.height}}%;"></view>
+        </view>
+      </view>
+      <view class="song-list">
+        <view
+          class="song-item {{songId === item.id ? 'song-active' : ''}}"
+          wx:for="{{songs}}"
+          wx:key="id"
+        >
+          <view class="song-info" data-song="{{item.id}}" bindtap="chooseSong">
+            <text class="song-title">{{item.name}}</text>
+            <text class="song-desc">{{item.desc}}</text>
+          </view>
+          <view class="preview-btn {{previewing === item.id ? 'previewing' : ''}}" data-song="{{item.id}}" catchtap="previewSong">
+            <text>{{previewing === item.id ? '♪ 播放中' : '▷ 试听'}}</text>
+          </view>
+          <view class="song-del" wx:if="{{item.custom}}" data-id="{{item.id}}" catchtap="deleteSong">删除</view>
+        </view>
+      </view>
+      <view class="sheet-footer">
+        <button class="btn-ghost" bindtap="goCustomSong">＋ 自定义曲谱</button>
+        <button class="btn-primary" bindtap="closeSheet">完成</button>
+      </view>
+    </view>
+  </view>
+</view>

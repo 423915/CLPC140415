@@ -1,0 +1,37 @@
+<view class="page theme-{{theme}}" wx:if="{{result}}">
+  <view class="result-head">
+    <view class="grade-badge grade-{{result.grade}}">{{result.grade}}</view>
+    <text class="result-mode">{{modeName}}</text>
+    <text class="new-best" wx:if="{{result.isBest}}">★ 刷新个人最佳</text>
+    <text class="reason-text">{{reasonText}}</text>
+  </view>
+
+  <view class="main-card card">
+    <text class="main-label">{{mainLabel}}</text>
+    <text class="main-value">{{mainValue}}</text>
+    <text class="main-sub">{{bestText}}</text>
+    <view class="divider"></view>
+    <view class="metric-grid">
+      <view class="metric">
+        <text class="metric-value">{{result.maxCombo}}</text>
+        <text class="metric-label">最大连击</text>
+      </view>
+      <view class="metric">
+        <text class="metric-value">{{result.perfect}}</text>
+        <text class="metric-label">PERFECT</text>
+      </view>
+      <view class="metric">
+        <text class="metric-value">{{result.rank > 0 ? '第 ' + result.rank + ' 名' : '—'}}</text>
+        <text class="metric-label">本地榜位</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="playAgain">再来一局</button>
+    <view class="action-row">
+      <button class="btn-ghost" bindtap="goRank">排行榜</button>
+      <button class="btn-ghost" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

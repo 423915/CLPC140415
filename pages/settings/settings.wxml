@@ -1,0 +1,99 @@
+<view class="page theme-{{theme}}">
+  <view class="section-title">偏好设置</view>
+
+  <view class="card setting-group">
+    <view class="setting-row">
+      <view class="setting-text">
+        <text class="setting-name">钢琴音乐</text>
+        <text class="setting-desc">命中黑块时按曲谱弹出旋律</text>
+      </view>
+      <switch checked="{{settings.sound}}" color="{{theme === 'mint' ? '#059669' : '#5eead4'}}" bindchange="onSoundChange" />
+    </view>
+    <view class="setting-row" bindtap="openSheet" hover-class="setting-hover">
+      <view class="setting-text">
+        <text class="setting-name">默认曲目</text>
+        <text class="setting-desc">当前：{{songName}} · 点击选曲与试听</text>
+      </view>
+      <text class="mode-arrow">›</text>
+    </view>
+    <view class="setting-row">
+      <view class="setting-text">
+        <text class="setting-name">音符弹出动画</text>
+        <text class="setting-desc">命中时在黑块上弹出漂浮音符</text>
+      </view>
+      <switch checked="{{settings.noteFx}}" color="{{theme === 'mint' ? '#059669' : '#5eead4'}}" bindchange="onNoteFxChange" />
+    </view>
+    <view class="setting-row">
+      <view class="setting-text">
+        <text class="setting-name">触觉反馈</text>
+        <text class="setting-desc">命中与失误时轻微震动</text>
+      </view>
+      <switch checked="{{settings.vibrate}}" color="{{theme === 'mint' ? '#059669' : '#5eead4'}}" bindchange="onVibrateChange" />
+    </view>
+  </view>
+
+  <view class="section-title">视觉主题</view>
+  <view class="theme-list">
+    <view
+      class="theme-card card {{settings.theme === item.key ? 'theme-selected' : ''}}"
+      wx:for="{{themes}}"
+      wx:key="key"
+      data-theme="{{item.key}}"
+      bindtap="chooseTheme"
+    >
+      <view class="theme-swatch" style="background: {{item.swatch}};"></view>
+      <view class="theme-info">
+        <text class="theme-name">{{item.name}}</text>
+        <text class="theme-desc">{{item.desc}}</text>
+      </view>
+      <text class="theme-check" wx:if="{{settings.theme === item.key}}">✓</text>
+    </view>
+  </view>
+
+  <view class="about card">
+    <text class="about-title">关于本游戏</text>
+    <text class="about-text">基于 GitHub 开源项目 Data-Camp/WeApp_Demos 中的「别踩白块」源码重构迭代：修复了原地反转数据与废弃登录接口，新增节奏推进、连击判定、曲目旋律与漂浮音符、三种模式与本地排行榜。</text>
+    <text class="about-text">成绩与设置保存在本机，不收集任何个人信息。</text>
+  </view>
+
+  <view class="overlay sheet-overlay" wx:if="{{sheetOpen}}" catchtap="closeSheet">
+    <view class="sheet card" catchtap="noop">
+      <view class="sheet-head row-between">
+        <view>
+          <text class="sheet-title">弹出音乐 · 选曲</text>
+          <text class="sheet-sub">点黑块按曲谱弹出旋律 · 无声时可用「测试声音」诊断</text>
+        </view>
+        <view class="sheet-actions">
+          <view class="sound-test" catchtap="testSound">🔊 测试声音</view>
+          <view class="sheet-close" catchtap="closeSheet">✕</view>
+        </view>
+      </view>
+      <view class="melody-preview">
+        <text class="melody-name">♫ {{songName}} · 旋律音谱</text>
+        <view class="melody-bars">
+          <view class="melody-bar" wx:for="{{melodyBars}}" wx:key="id" style="height: {{item.height}}%;"></view>
+        </view>
+      </view>
+      <view class="song-list">
+        <view
+          class="song-item {{songId === item.id ? 'song-active' : ''}}"
+          wx:for="{{songs}}"
+          wx:key="id"
+        >
+          <view class="song-info" data-song="{{item.id}}" bindtap="chooseSong">
+            <text class="song-title">{{item.name}}</text>
+            <text class="song-desc">{{item.desc}}</text>
+          </view>
+          <view class="preview-btn {{previewing === item.id ? 'previewing' : ''}}" data-song="{{item.id}}" catchtap="previewSong">
+            <text>{{previewing === item.id ? '♪ 播放中' : '▷ 试听'}}</text>
+          </view>
+          <view class="song-del" wx:if="{{item.custom}}" data-id="{{item.id}}" catchtap="deleteSong">删除</view>
+        </view>
+      </view>
+      <view class="sheet-footer">
+        <button class="btn-ghost" bindtap="goCustomSong">＋ 自定义曲谱</button>
+        <button class="btn-primary" bindtap="closeSheet">完成</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/result/result",
+    "pages/rank/rank",
+    "pages/settings/settings",
+    "pages/custom-song/custom-song"
+  ],
+  "window": {
+    "navigationBarTitleText": "别踩白块 · 进化版",
+    "navigationBarBackgroundColor": "#0b0e1a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0b0e1a",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,131 @@
+.page {
+  padding: 56rpx 32rpx 60rpx;
+}
+
+.result-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grade-badge {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 96rpx;
+  font-weight: 900;
+  color: #08111f;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 16rpx 48rpx rgba(94, 234, 212, 0.35);
+}
+
+.grade-A {
+  background: linear-gradient(135deg, #5eead4, #38bdf8);
+}
+
+.grade-B {
+  background: linear-gradient(135deg, #fbbf24, #fb923c);
+}
+
+.grade-C {
+  background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+}
+
+.result-mode {
+  margin-top: 28rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.new-best {
+  margin-top: 14rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+  background: rgba(250, 204, 21, 0.16);
+  color: #facc15;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.reason-text {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.main-card {
+  margin-top: 44rpx;
+  padding: 40rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-label {
+  font-size: 24rpx;
+  color: var(--muted);
+  letter-spacing: 3rpx;
+}
+
+.main-value {
+  margin-top: 8rpx;
+  font-size: 92rpx;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.15;
+}
+
+.main-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.divider {
+  width: 100%;
+  height: 1rpx;
+  background: var(--border);
+  margin: 32rpx 0;
+}
+
+.metric-grid {
+  width: 100%;
+  display: flex;
+}
+
+.metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-value {
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.metric-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.actions {
+  margin-top: 44rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-row button {
+  flex: 1;
+}

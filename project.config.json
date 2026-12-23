@@ -1,0 +1,23 @@
+{
+  "description": "别踩白块 · 进化版（基于 GitHub 开源源码重构优化）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "piano-tiles-pro",
+  "miniprogramRoot": "./"
+}

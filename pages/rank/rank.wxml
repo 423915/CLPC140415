@@ -1,0 +1,33 @@
+<view class="page theme-{{theme}}">
+  <view class="tabs">
+    <view
+      class="tab {{activeMode === item.key ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-mode="{{item.key}}"
+      bindtap="switchMode"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="list-head row-between">
+    <text class="list-title">本地 TOP 10 · {{metricLabel}}</text>
+    <text class="clear-btn" bindtap="clearAll">清空</text>
+  </view>
+
+  <view class="rank-list" wx:if="{{list.length}}">
+    <view class="rank-row card" wx:for="{{list}}" wx:key="index">
+      <view class="rank-no {{item.index <= 3 ? 'rank-top' : ''}}">{{item.index}}</view>
+      <view class="rank-info">
+        <text class="rank-value">{{item.valueText}}</text>
+        <text class="rank-meta">连击 {{item.maxCombo}} · {{item.dateText}}</text>
+      </view>
+      <view class="rank-grade">{{item.grade}}</view>
+    </view>
+  </view>
+
+  <view class="empty card" wx:else>
+    <text class="empty-icon">♪</text>
+    <text class="empty-title">暂无成绩</text>
+    <text class="empty-desc">完成一局挑战，你的记录就会出现在这里</text>
+  </view>
+</view>
