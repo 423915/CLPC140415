@@ -1,0 +1,11 @@
+/build/
+/.openai/
+.env
+.env.*
+__pycache__/
+*.pyc
+*.wav
+*.mp4
+/tools/*.m4a
+.DS_Store
+Thumbs.db

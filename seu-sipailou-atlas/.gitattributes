@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+*.m4a binary
+three.min.js linguist-vendored=true

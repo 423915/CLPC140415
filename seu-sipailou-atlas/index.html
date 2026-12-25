@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5ef">
+<title>四牌楼建筑志 · 东南大学</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231d5446'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.6' d='M5 28h26M7 25V15l11-4 11 4v10M12 25v-7m6 7v-7m6 7v-7M9 12Q18-1 27 12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div class="graph"></div>
+  <canvas id="world" aria-label="三维建筑模型。拖动旋转，滚轮缩放，按住右键拖动平移；方向键也可调整视角。" tabindex="0"></canvas>
+  <div id="pins"></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 49" width="55" height="43" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 1v4M27 8V5h10v3M10 22c1-7 7-12 17-13h10c10 1 16 6 17 13M16 21c1-4 5-10 12-12M48 21c-1-4-5-10-12-12M24 18l6-9m10 9-6-9M4 24h8l20-8 20 8h8M3 45h58M6 42V27h6v15M52 42V27h6v15M16 27h32M14 24h36M15 42h34M16 39h32M18 29v8m9-8v8m10-8v8m9-8v8M24 22l8-3 8 3"/>
+      </svg>
+      <span>四牌楼建筑志</span><i></i><small>东南大学</small>
+    </div>
+    <nav aria-label="展览导航">
+      <button id="tour" class="navitem"><i data-icon="play"></i><span>飞行导览</span></button>
+      <button id="walk" class="navitem"><i data-icon="tree"></i><span>梧桐大道</span></button>
+      <button id="overview" class="navitem"><i data-icon="map"></i><span>中轴总览</span></button>
+      <button id="sources" aria-label="建模依据" title="建模依据" class="navitem"><i data-icon="layers"></i><span>建模依据</span></button>
+    </nav>
+  </header>
+  <section class="caption" aria-live="polite">
+    <div class="eyebrow"><span></span><b id="era">1931 年建成</b></div>
+    <h1 id="name">大礼堂</h1>
+    <p id="latin" lang="en">Great Auditorium</p>
+    <button id="archive"><i data-icon="book"></i><span>建筑档案</span></button>
+  </section>
+  <aside class="tools" aria-label="模型视角">
+    <button class="compass" id="north" title="正南立面" aria-label="正南立面">
+      <svg viewBox="0 0 64 64" width="62" height="62" aria-hidden="true">
+        <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" opacity=".33" stroke-width=".9" stroke-dasharray="1 5.02"/>
+        <g id="needle"><path d="M32 14L39 39L32 35L25 39Z" fill="currentColor"/><path d="M32 50L39 39L32 35L25 39Z" fill="currentColor" opacity=".3"/><text x="32" text-anchor="middle" y="9" fill="currentColor" font-size="10" font-family="Arial" font-weight="600">N</text></g>
+      </svg>
+    </button>
+    <div class="toolbox">
+      <button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+      <button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+      <span class="rule"></span>
+      <button id="home" title="恢复初始视角" aria-label="恢复初始视角"><i data-icon="home"></i></button>
+      <button id="full" title="全屏" aria-label="全屏"><i data-icon="expand"></i></button>
+    </div>
+  </aside>
+  <div class="lower">
+    <div class="switches">
+      <button class="mode" id="spin" aria-pressed="false"><i data-icon="orbit"></i><span>自动旋转</span></button>
+      <button class="mode" id="labels" aria-pressed="false"><i data-icon="pin"></i><span>构件标注</span></button>
+    </div>
+    <nav id="gallery" aria-label="切换建筑"></nav>
+    <div class="hint"><i data-icon="mouse"></i><span>拖动旋转<span class="sep">·</span>滚轮缩放</span></div>
+  </div>
+  <div id="focusNote" hidden><div><strong></strong><p></p></div><button id="back" aria-label="结束特写" title="返回全景"><i data-icon="close"></i></button></div>
+  <div id="route" hidden>
+    <button id="leave"><i data-icon="map"></i>返回总览</button>
+    <div class="trail"><span>南校门</span><input type="range" aria-label="沿中央大道前进" min="0" max="100" value="50" id="distance"><span>涌泉池</span></div>
+    <button class="season"><i data-icon="leaf"></i><span>切换夏景</span></button>
+  </div>
+  <button class="season sky" hidden><i data-icon="leaf"></i><span>切换夏景</span></button>
+  <section id="cinema" hidden aria-label="校园飞行导览">
+    <div id="placard"><strong id="shotName"></strong><span id="shotText"></span></div>
+    <div id="stops"><label for="chapter">跳转至</label><select id="chapter" aria-label="按建筑跳转"></select></div>
+    <div id="transport">
+      <button aria-label="暂停" id="playpause"><i data-icon="pause"></i></button>
+      <input id="reel" type="range" min="0" value="0" step=".05" aria-label="飞行进度">
+      <span id="elapsed"></span>
+      <audio preload="none" id="score" src="autumn.m4a"></audio>
+      <button id="sound" title="开启配乐" aria-label="开启配乐"><i data-icon="muted"></i></button>
+      <button id="cinFull" title="全屏切换" aria-label="全屏切换"><i data-icon="expand"></i></button>
+      <button id="quit" title="结束飞行" aria-label="结束飞行"><i data-icon="close"></i></button>
+    </div>
+  </section>
+  <div id="load" role="status">正在构建模型…</div>
+  <div id="error" hidden><h2>无法启动三维视图</h2><p>请在支持 WebGL 的浏览器中开启图形加速，再重新打开本页。</p></div>
+</main>
+<dialog id="drawer" aria-labelledby="drawerTitle">
+  <div class="panelhead"><span id="kind"></span><button id="close" title="关闭" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <article id="copy"></article>
+</dialog>
+<script src="three.min.js"></script>
+<script src="daylight.js"></script>
+<script src="model.js"></script>
+<script src="buildings.js"></script>
+<script src="gardens.js"></script>
+<script src="campus.js"></script>
+<script src="catalogue.js"></script>
+<script src="motion.js"></script>
+<script src="water.js"></script>
+<script src="film.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
